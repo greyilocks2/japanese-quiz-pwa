@@ -1,0 +1,236 @@
+rank	kanji	kana	english	class	gloss_score
+2	見る	みる	look at	Verb	0.57
+27	言う	いう	tell	Verb	0.0
+47		あげる	offer	Verb	0.42
+50		くれる	be given	Verb	0.0
+52	起きる	おきる	get out of bed	Verb	0.34
+70	帰る	かえる	go back home	Verb	0.68
+72	広い	ひろい	big	I-adjective	0.0
+79	歩く	あるく	go on foot	Verb	0.34
+100		どれ	what	Pronoun	0.0
+112		できる	can do	Verb	0.42
+127	酒	さけ	rice wine	Noun	0.0
+129	姉	あね	one’s own older sister	Noun	0.68
+136	授業	じゅぎょう	class session	Noun	0.57
+136	授業	じゅぎょう	lecture	Noun	0.0
+153	座る	すわる	sit down	Verb	0.57
+155	浴びる	あびる	take a shower	Verb	0.57
+157	寝る	ねる	lie down and sleep	Verb	0.57
+157	寝る	ねる	go to sleep	Verb	0.57
+164	上げる	あげる	lift	Verb	0.57
+168	女の子	おんなのこ	little girl	Noun	0.57
+180	乗る	のる	ride	Verb	0.0
+181		いる	be present	Verb	0.0
+187	円	えん	Japanese yen	Noun	0.57
+189	待つ	まつ	wait for	Verb	0.57
+193	兄	あに	one’s own older brother	Noun	0.68
+203	米	こめ	rice grain	Noun	0.57
+219	載せる	のせる	place	Verb	0.57
+219	載せる	のせる	put on	Verb	0.42
+222	近く	ちかく	in the near future	Adverb	0.42
+222	近く	ちかく	before long	Adverb	0.0
+238	泊まる	とまる	stay overnight	Verb	0.42
+239		どうして	how come	Adverb	0.57
+240	掛ける	かける	hang	Verb	0.57
+241	曲がる	まがる	make a turn	Verb	0.57
+246	要る	いる	require	Verb	0.0
+248	風邪	かぜ	cold illness	Noun	0.57
+254	空く	すく	be empty	Verb	0.57
+258	髪の毛	かみのけ	strand of hair	Expression / Noun	0.57
+266		あれ	that over there	Adverb	0.42
+269		まずい	bad taste	Adjective	0.57
+269		まずい	distasteful	Adjective	0.0
+271	曇る	くもる	become cloudy	Verb	0.42
+288	直る	なおる	get fixed	Verb	0.57
+289		ちょっと	just a moment	Adverb	0.42
+289		ちょっと	just a little	Adverb	0.57
+293	戻る	もどる	return to a point of departure	Verb	0.42
+297	頑張る	がんばる	work hard	Verb	0.0
+298	携帯電話	けいたいでんわ	cellular phone	Noun	0.42
+318	高校生	こうこうせい	high school student	Noun	0.73
+327		ある	there is	Verb	0.57
+336	お願い	おねがい	favor	Noun	0.0
+337	答える	こたえる	give an answer	Verb	0.57
+346	父	ちち	speaker’s father	Noun	0.57
+347	母	はは	speaker’s mother	Noun	0.57
+364	他	ほか	other Japanese origin	Adjective	0.42
+368	見える	みえる	can see	Verb	0.42
+375	夜	よる	night from sunset to sunrise	Noun	0.34
+380	ご主人	ごしゅじん	someone else’s husband	Noun	0.42
+382	自分	じぶん	self	Pronoun	0.0
+384	見つかる	みつかる	be caught	Verb	0.0
+385	休む	やすむ	take a rest	Verb	0.57
+385	休む	やすむ	take a break	Verb	0.42
+392	以外	いがい	except for	Adverb	0.57
+398	辺	あたり	vicinity	Noun	0
+403		もつ	last long	Verb	0.57
+410	最近	さいきん	recent	Adverb	0.0
+410	最近	さいきん	latest	Adverb	0.0
+413		やる	give to an inferior	Verb	0.57
+415	増える	ふえる	accrue	Verb	0.0
+416	選ぶ	えらぶ	elect	Verb	0.0
+418	進める	すすめる	go ahead	Verb	0.0
+418	進める	すすめる	proceed	Verb	0.57
+423	多く	おおく	largely	Noun / Adverb / No-adjective	0.0
+430	変わる	かわる	turn into	Verb	0.0
+436	予定	よてい	plan	Noun / Suru verb	0.0
+437		まま	as is	Adverb	0.57
+437		まま	still in the current state	Adverb	0.0
+440	消える	きえる	be extinguished	Verb	0.0
+441	家族	かぞく	household	Noun	0.0
+442	比べる	くらべる	contrast	Verb	0.0
+443	生まれる	うまれる	come into existence	Verb	0.57
+446	調べる	しらべる	check	Verb	0.57
+451	十分	じゅうぶん	plentiful	Na-adjective	0.0
+452		あまり	not much	Adverb	0.57
+462	厚い	あつい	bulky	I-adjective	0.0
+467		クラス	class in school	Noun	0.42
+471	買い物	かいもの	purchase	Noun / Suru verb	0.0
+474	休み	やすみ	break	Noun	0.0
+481	可愛い	かわいい	sweet	I-adjective	0.0
+487	電気	でんき	electric light	Noun	0.57
+490	建てる	たてる	erect	Verb	0.0
+494	目覚まし時計	めざましとけい	alarm clock	Noun	0
+501	氏名	しめい	full name	Noun	0.57
+503	夜中	よなか	midnight	Adverb	0.0
+527	鞄	かばん	handbag	Noun	0.0
+535	残念	ざんねん	regretful	Na-adjective / Noun	0.0
+536	仕舞う	しまう	put in	Verb	0.42
+538	外	そと	open air	Noun	0.57
+542	勤める	つとめる	hold a job	Verb	0.0
+543	連れていく	つれていく	bring along a person	Verb	0.34
+544	丈夫	じょうぶ	sturdy	Na-adjective	0.0
+545	賑やか	にぎやか	exciting	Na-adjective	0.0
+552	町	まち	city	Noun	0.0
+553	お菓子	おかし	snacks	Noun	0.0
+554	緩い	ゆるい	slack	I-adjective	0.0
+556		ようこそ	welcome greeting	Adverb	0.57
+557	お土産	おみやげ	souvenir (polite)	Noun	0.17
+566		つく	be on	Verb	0.57
+566		つく	be switched on	Verb	0.42
+569	決める	きめる	agree upon	Verb	0.0
+571	生きる	いきる	live one’s life	Verb	0.57
+585	天ぷら	てんぷら	Japanese deep-fried food	Noun	0.42
+587	昨夜	さくや	last evening	Noun / Adverb	0.42
+588	流行る	はやる	be in fashion	Verb	0.34
+589	連れて来る	つれてくる	bring a person	Verb	0.42
+595	兄さん	にいさん	one’s own older brother (polite)	Noun	0.68
+596	姉さん	ねえさん	one’s own older sister (polite)	Noun	0.68
+603		そのまま	as it is	Adverb / No-adjective / Noun	0.68
+603		そのまま	just like that	No-adjective / Noun	0.68
+605	大変	たいへん	awful	Na-adjective / Noun	0.0
+607	似ている	にている	look like	Verb	0
+607	似ている	にている	resemble	Verb	0
+616	話し合う	はなしあう	talk over	Verb	0.42
+617	残す	のこす	leave undone	Verb	0.57
+618		ごちそうする	treat	Verb	0
+618		ごちそうする	host a meal	Verb	0
+620	当たる	あたる	go straight and hit	Verb	0.34
+621	集まる	あつまる	be collected	Verb	0.0
+631	選手	せんしゅ	sports player	Noun	0.57
+646	準備	じゅんび	arrangement	Noun / Suru verb	0.0
+649	特に	とくに	specially	Adverb	0.0
+650	届く	とどく	be received	Verb	0.0
+652	並ぶ	ならぶ	be parallel	Verb	0.0
+666	建物	たてもの	structure	Noun	0.0
+668	四つ角	よつかど	intersection	Noun	0.0
+669	曲がり角	まがりかど	corner to turn	Noun	0.57
+675		サービス	on the house	Noun / Suru verb	0.0
+680	年度	ねんど	year	Noun	0.57
+681	経験	けいけん	knowledge	Noun / Suru verb	0.0
+683	危険	きけん	dangerous	Noun / Na-adjective	0.0
+689	手術	しゅじゅつ	surgical operation	Noun	0.57
+692	子	こ	young child	Noun	0.57
+694	実際	じっさい	actual state	Noun / No-adjective	0.42
+698	事務所	じむしょ	one’s place of business	Noun	0.0
+715	気を付ける	きをつける	be careful about	Expression / Verb	0.57
+719		いくら	how much money	Noun / Adverb	0.68
+720		よろしく	one’s regards	Adverb	0.57
+725		アパート	flat	Noun	0.0
+728		うまい	good at	Adjective	0.57
+730	急ぐ	いそぐ	do quickly	Verb	0.0
+736	髪	かみ	hairstyle	Noun	0.0
+743		いつか	some time	Adverb	0.57
+743		いつか	some day	Adverb	0.57
+748	向かう	むかう	head toward	Verb	0.42
+752	晴れ	はれ	clear sky	Noun / No-adjective	0.42
+756		たくさん	in large quantity	No-adjective / Na-adjective / Noun / Adverb	0.34
+761		まあまあ	OK	No-adjective / Na-adjective / Adverb	0.0
+768	皿	さら	counter for plates or helpings	Noun	0.0
+770		コップ	cup	Noun	0.0
+776	字	じ	individual character	Noun	0.57
+778	お釣り	おつり	change of money	Noun	0.57
+780		おじ	one’s own uncle	Noun	0.57
+781		おば	one’s own aunt	Noun	0.57
+784	大事	だいじ	importance	Noun	0.0
+785	見方	みかた	perspective	Noun	0.0
+798	回る	まわる	turn round	Verb	0.57
+801		うまい	sweet	I-adjective	0.0
+803	聞こえる	きこえる	hear	Verb	0.0
+805	返す	かえす	repay	Verb	0.0
+811	大きさ	おおきさ	dimension	Noun	0.0
+813	空港	くうこう	airport for public transportation	Noun	0.34
+814	出発	しゅっぱつ	starting	Noun / Suru verb	0.0
+817	降りる	おりる	land	Verb	0.0
+821	通う	かよう	frequent a place	Verb	0.57
+828	苦しい	くるしい	agonizing	I-adjective	0.0
+830	静か	しずか	tranquil	Na-adjective	0.0
+834	頼む	たのむ	ask for	Verb	0.57
+835	困る	こまる	be in trouble	Verb	0.42
+835	困る	こまる	not know what to do	Verb	0.0
+836		ずっと	all the time	Adverb	0.42
+836		ずっと	all through	Adverb	0.42
+839		しばらく	a little while	Noun	0.42
+839		しばらく	a while	Noun	0.57
+842	公園	こうえん	public garden	Noun	0.0
+843	中学	ちゅうがく	junior high	Noun	0.68
+844	成績	せいせき	grade	Noun	0.0
+852	数字	すうじ	numeric characters	Noun	0.42
+856	信じる	しんじる	trust	Verb	0.42
+858	倒れる	たおれる	fall over	Verb	0.57
+860	代わる	かわる	substitute	Verb	0.57
+860	代わる	かわる	be substituted for	Verb	0.42
+862	確か	たしか	for sure	Adverb	0.57
+862	確か	たしか	for certain	Adverb	0.57
+863	立てる	たてる	stand	Verb	0.57
+865	売れる	うれる	be in demand	Verb	0.0
+870	下げる	さげる	turn down	Verb	0.42
+871	贈る	おくる	offer	Verb	0.0
+872	訪ねる	たずねる	go to see	Verb	0.0
+874	相談	そうだん	advice	Noun / Suru verb	0.42
+875	玄関	げんかん	door	Noun	0.57
+876	兄弟	きょうだい	sibling	Noun	0.0
+885	島	しま	island Japanese origin	Noun	0.42
+887		ガラス	glass material	Noun	0.57
+899	故障	こしょう	malfunction	Noun / Suru verb	0.0
+902	向こう	むこう	on the other side	Noun	0.68
+904	遠く	とおく	at a distance	Noun / Adverb / No-adjective	0.57
+905	横	よこ	width across	Noun	0.57
+907	素晴らしい	すばらしい	excellent	I-adjective	0.0
+911	夕方	ゆうがた	at dusk	Noun / Adverb	0.57
+915	撮る	とる	take a photograph	Verb	0.57
+917		どんどん	knock	Noun	0.0
+917		どんどん	bang	Noun	0.0
+918	並べる	ならべる	arrange	Verb	0.42
+923	約束	やくそく	vow	Noun / Suru verb	0.0
+938	迎える	むかえる	receive a visitor	Verb	0.57
+940	珍しい	めずらしい	scarce	I-adjective	0.0
+946	分かれる	わかれる	be divided	Verb	0.0
+946	分かれる	わかれる	split off	Verb	0.57
+951	残る	のこる	be left over	Verb	0.57
+952		ビル	building	Noun	0.42
+953		まとめる	gather together	Verb	0.42
+958	間違える	まちがえる	fail at	Verb	0.0
+960	乾く	かわく	become dry	Verb	0.42
+963	持って行く	もっていく	take	Verb	0.57
+963	持って行く	もっていく	bring	Verb	0.57
+964	着替える	きがえる	change clothes	Verb	0.57
+972	西	にし	western	Noun	0.0
+973	東	ひがし	eastern	Noun	0.0
+975	夕食	ゆうしょく	supper	Noun	0.0
+976		なかなか	pretty	Adverb / Na-adjective	0.0
+980	職場	しょくば	office	Noun	0.0
+981	隣	となり	next door	Noun / No-adjective	0.68
+982		マンション	residential building	Noun	0.42
+985	押す	おす	press down	Verb	0.57
+987	戸	と	sliding door	Noun	0.57
