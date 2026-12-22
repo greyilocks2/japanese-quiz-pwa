@@ -169,7 +169,15 @@ function renderVocab(){
 }
 for(const id of ['search','classFilter','progressFilter'])$(id).addEventListener(id==='search'?'input':'change',()=>{page=0;renderVocab()});
 for(const b of document.querySelectorAll('[data-sort]'))b.addEventListener('click',()=>{sortDir=sortKey===b.dataset.sort?-sortDir:1;sortKey=b.dataset.sort;page=0;renderVocab()});
-$('prevPage').addEventListener('click',()=>{page--;renderVocab()});$('nextPage').addEventListener('click',()=>{page++;renderVocab()});
+function changeVocabPage(delta){
+ page+=delta;
+ renderVocab();
+ const scroller=document.querySelector('.table-scroll');
+ // Reset the inner list, and bring the table itself back into the viewport.
+ scroller.scrollTop=0;
+ scroller.scrollIntoView({block:'start',inline:'nearest',behavior:'auto'});
+}
+$('prevPage').addEventListener('click',()=>changeVocabPage(-1));$('nextPage').addEventListener('click',()=>changeVocabPage(1));
 $('exportDb').addEventListener('click',async()=>{
  try{
   const saved=await allCards(),backup={format:'nihongo-db',version:1,exportedAt:new Date().toISOString(),cards:saved};
