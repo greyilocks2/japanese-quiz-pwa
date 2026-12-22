@@ -153,11 +153,11 @@ function renderVocab(){
  $('vocabRows').replaceChildren();
  for(const c of filtered.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE)){
   const tr=el('tr');
-  const rank=el('td','num',String(c.sourceRank));if(c.alsoSourceRanks?.length)rank.title='Also listed at '+c.alsoSourceRanks.join(', ');const corpus=el('td','num',c.corpusRank==null?'—':String(c.corpusRank)); if(c.frequencyForm)corpus.title='Frequency of written form: '+c.frequencyForm;tr.append(rank,corpus);
+  const rank=el('td','num',String(c.sourceRank));if(c.alsoSourceRanks?.length)rank.title='Also listed at '+c.alsoSourceRanks.join(', ');const corpus=el('td','num',c.corpusRank==null?'—':String(c.corpusRank)); if(c.frequencyForm)corpus.title='Frequency of written form: '+c.frequencyForm;
   const jp=el('td','jp-cell');jp.append(el('div','jp-cell-primary',c.kanji||c.kana));
   if(c.kanji&&c.kana!==c.kanji)jp.append(el('small','',c.kana));jp.append(el('small','',c.romaji));tr.append(jp,el('td','english-cell',c.english));
-  const pos=el('td','',c.pos);if(['review','approximate'].includes(c.classification))pos.append(el('small','flag',c.classification==='review'?'Review':'Approximate'));tr.append(pos);
-  tr.append(el('td','num',String(c.asked)),el('td','num',String(c.correct)),el('td','num',c.asked?Math.round(100*c.correct/c.asked)+'%':'—'));$('vocabRows').append(tr);
+  const pos=el('td','class-cell',c.pos);if(['review','approximate'].includes(c.classification))pos.append(el('small','flag',c.classification==='review'?'Review':'Approximate'));tr.append(pos);
+  tr.append(el('td','num',String(c.asked)),el('td','num',String(c.correct)),el('td','num',c.asked?Math.round(100*c.correct/c.asked)+'%':'—'),rank,corpus);$('vocabRows').append(tr);
  }
  $('pageInfo').textContent=filtered.length?((page*PAGE_SIZE+1)+'–'+Math.min(filtered.length,(page+1)*PAGE_SIZE)+' of '+filtered.length):'No matching cards';
  $('prevPage').disabled=page===0;$('nextPage').disabled=page===pages-1;
