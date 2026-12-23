@@ -1,1 +1,1 @@
-{"name":"nihongo-vocabulary","private":true,"type":"module","scripts":{"test":"node tools/test-core.mjs"}}
+{"name":"nihongo-vocabulary","private":true,"type":"module","scripts":{"test":"node tools/test-core.mjs && node tools/test-study.mjs"}}

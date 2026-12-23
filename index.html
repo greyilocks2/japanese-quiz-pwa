@@ -17,19 +17,24 @@
 <header class="header">
  <div class="header-inner">
   <a class="brand" href="./"><span class="brand-mark" lang="ja">日</span><span><strong>Nihongo</strong><small>Japanese vocabulary</small></span></a>
-  <nav aria-label="Sections"><button class="nav active" id="practiceTab" type="button">Practice</button><button class="nav" id="vocabTab" type="button">Vocabulary</button></nav>
+  <nav aria-label="Sections"><button class="nav active" id="practiceTab" type="button">Practice</button><button class="nav" id="vocabTab" type="button">Vocabulary</button><button class="nav" id="textbookTab" type="button">Textbook</button></nav>
  </div>
 </header>
 <main>
  <div id="status" role="status" class="notice" hidden></div>
  <section id="practiceView" aria-label="Practice">
-  <div class="settings surface">
+  <div class="settings surface" id="practiceSettings">
     <fieldset><legend>Direction</legend><div class="segmented">
       <label><input type="radio" name="direction" value="en-ja" checked><span>English → Japanese</span></label>
       <label><input type="radio" name="direction" value="ja-en"><span>Japanese → English</span></label>
     </div></fieldset>
+    <div class="practice-types">
+      <label>Practice<select id="practiceMode"><option value="words">Vocabulary</option><option value="sentences">Sentences</option></select></label>
+      <label id="wordOrderLabel">Word selection<select id="wordOrder"><option value="adaptive">All words · adaptive</option><option value="input">Textbook input order</option></select></label>
+      <label id="sentenceModeLabel" hidden>Answer style<select id="sentenceMode"><option value="words">Word by word</option><option value="whole">Whole sentence</option></select></label>
+    </div>
     <div class="settings-row">
-     <fieldset><legend>Japanese display</legend>
+     <fieldset id="scriptOptions"><legend>Japanese display</legend>
       <div class="checks">
         <label><input id="kanji" type="checkbox" checked> Kanji</label>
         <label><input id="kana" type="checkbox" checked> Kana</label>
@@ -38,6 +43,8 @@
      </fieldset>
      <label class="count-label">Questions<input type="number" id="count" value="20" min="1" max="1000" step="1" inputmode="numeric"></label>
     </div>
+    <p id="sentenceScriptNote" class="small muted" hidden>Sentences use the Japanese text as saved, including its original script.</p>
+    <label class="check-audio"><input id="autoSpeak" type="checkbox"> Automatically speak Japanese</label>
   </div>
   <div id="loading" class="surface center"><p>Loading vocabulary…</p></div>
   <div id="welcome" class="surface center welcome" hidden>
@@ -52,10 +59,10 @@
   <section id="quiz" class="surface quiz" hidden aria-label="Current question">
     <div class="quiz-top"><span id="progressText">Question 1 of 20</span><span id="scoreText">0 correct</span></div>
     <progress value="0" max="20" id="progress"></progress>
-    <div class="prompt"><span id="promptLabel" class="eyebrow"></span><div id="word" tabindex="-1"></div><span id="wordClass" class="prompt-class"></span></div>
+    <div class="prompt"><span id="promptLabel" class="eyebrow"></span><div id="word" tabindex="-1"></div><span id="wordClass" class="prompt-class"></span><button type="button" id="speakQuestion" class="listen prompt-listen" title="Read question aloud">🔊 Listen</button></div><div id="sentenceBuild" class="sentence-build" hidden></div>
     <div id="answers" class="answers" role="group" aria-label="Answer choices"></div>
     <p id="feedback" class="feedback" aria-live="polite">&nbsp;</p>
-    <div class="quiz-foot"><span class="muted desktop-hint">Keys 1–3 to answer</span><button class="plain" id="end" type="button">End quiz</button></div>
+    <div class="quiz-foot"><span class="muted desktop-hint">Keys 1–3 to answer</span><button class="plain auto-toggle" id="toggleAuto" type="button" aria-pressed="false">Auto voice off</button><button class="plain" id="end" type="button">End quiz</button></div>
   </section>
   <section id="result" class="surface center" hidden>
     <div class="welcome-mark" lang="ja">完</div><h1>Quiz complete</h1>
@@ -67,16 +74,75 @@
  <section id="vocabView" hidden aria-label="Vocabulary and backup">
    <div class="surface vocab-head">
     <div class="section-heading"><div><h1>Vocabulary</h1><p id="vocabSummary" class="muted"></p></div><div class="backup-actions"><button type="button" id="exportDb">Export DB</button><button type="button" id="importDb">Import DB</button><input id="file" type="file" accept=".json,application/json" hidden></div></div>
-    <p class="small muted">Backups include every vocabulary card and its results. Import replaces the current database.</p>
-    <div class="filters"><label>Search<input id="search" type="search" placeholder="English, kana, kanji or rōmaji"></label><label>Class<select id="classFilter"><option value="">All classes</option></select></label><label>Progress<select id="progressFilter"><option value="">All cards</option><option value="new">Not asked</option><option value="weak">Incorrect before</option><option value="review">Classification review</option></select></label></div>
+    <p class="small muted">Backups include vocabulary, review items, sentences and results. Import replaces the current database.</p>
+    <div class="filters"><label>Search<input id="search" type="search" placeholder="English, kana, kanji or rōmaji"></label><label>Class<select id="classFilter"><option value="">All classes</option></select></label><label>Progress<select id="progressFilter"><option value="">All cards</option><option value="new">Not asked</option><option value="weak">Incorrect before</option><option value="review">Classification review</option><option value="ordered">From textbook</option></select></label></div>
    </div>
    <div class="surface table-surface">
     <div class="table-scroll"><table><thead><tr>
-     <th><button data-sort="kanji">Japanese</button></th><th><button data-sort="english">English</button></th><th><button data-sort="pos">Class</button></th><th><button data-sort="asked">Asked</button></th><th><button data-sort="correct">Correct</button></th><th><button data-sort="accuracy">%</button></th><th><button data-sort="sourceRank">List rank</button></th><th><button data-sort="corpusRank">Corpus rank</button></th>
+     <th><button data-sort="kanji">Japanese</button></th><th><button data-sort="english">English</button></th><th><button data-sort="pos">Class</button></th><th><button data-sort="asked">Asked</button></th><th><button data-sort="correct">Correct</button></th><th><button data-sort="accuracy">%</button></th><th><button data-sort="inputOrder">Input order</button></th><th><button data-sort="corpusRank">Corpus rank</button></th>
     </tr></thead><tbody id="vocabRows"></tbody></table></div>
     <div class="pagination"><button id="prevPage">Previous</button><span id="pageInfo"></span><button id="nextPage">Next</button></div>
    </div>
-   <details class="surface details"><summary>About the vocabulary and frequency data</summary><p>List rank is the original hidden number from your HTML. Corpus rank is an estimated token-form rank from wordfreq's Japanese data, not a rank of an individual meaning. A dash means no exact written-form frequency was available. Multiple meanings can share a rank; する verb cards use the original stem’s frequency.</p><p>Classifications are based on JMdict sense matching plus corrections to the source. Approximate and review labels identify uncertain matches. A suru verb card displays the form with する; not every noun can be used this way.</p><p>Data: <a href="https://www.edrdg.org/" target="_blank" rel="noopener">JMdict / EDRDG</a> and <a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener">wordfreq by Robyn Speer</a> (CC BY-SA 4.0).</p></details>
+   <details class="surface details"><summary>About the vocabulary and frequency data</summary><p>Input order records the first encounter when you import textbook words. The original list rank is retained in the database only; it came from the numbering in the original source file. Corpus rank is an estimated token-form rank from wordfreq's Japanese data, not a rank of an individual meaning. A dash means no exact written-form frequency was available. Multiple meanings can share a rank; する verb cards use the original stem’s frequency.</p><p>Classifications are based on JMdict sense matching plus corrections to the source. Approximate and review labels identify uncertain matches. A suru verb card displays the form with する; not every noun can be used this way.</p><p>Data: <a href="https://www.edrdg.org/" target="_blank" rel="noopener">JMdict / EDRDG</a> and <a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener">wordfreq by Robyn Speer</a> (CC BY-SA 4.0).</p></details>
+ </section>
+ <section id="textbookView" hidden aria-label="Textbook words and sentences">
+  <div class="surface textbook-head">
+   <h1>Textbook</h1>
+   <div class="subtabs" role="group" aria-label="Textbook sections">
+    <button class="nav active" id="importWordsTab">Import words</button>
+    <button class="nav" id="reviewWordsTab">Review <span id="reviewBadge">0</span></button>
+    <button class="nav" id="sentencesTab">Sentences</button>
+   </div>
+  </div>
+  <div id="importWordsPanel" class="surface">
+   <h2>Import a passage</h2>
+   <p class="muted small">Paste text, split it into words, then check or edit the result before adding it to your vocabulary. Previously encountered words retain their input order.</p>
+   <label class="field-label">Text language<select id="importLanguage"><option value="ja">Japanese</option><option value="en">English</option></select></label>
+   <label class="field-label">Passage<textarea id="passage" rows="5" placeholder="Paste your textbook text here…"></textarea></label>
+   <button id="splitWords" type="button">Split into words</button>
+   <label class="field-label space-top">Review tokens (one word per line)<textarea id="importTokens" rows="7" placeholder="Split a passage, or type tokens here directly."></textarea></label>
+   <p id="tokenPreview" class="muted small" aria-live="polite"></p>
+   <button id="addWords" class="primary" type="button">Add words to database</button>
+  </div>
+  <div id="reviewWordsPanel" hidden>
+   <div class="surface">
+    <h2>Words to review</h2><p class="muted small">Add the missing translations and readings to make these words available in the quiz.</p>
+    <label class="field-label">Search review queue<input id="reviewSearch" type="search" placeholder="Search imported words"></label>
+    <div id="reviewRows" class="study-list"></div>
+    <div class="pagination"><button id="reviewPrev">Previous</button><span id="reviewPageInfo"></span><button id="reviewNext">Next</button></div>
+   </div>
+   <div class="surface" id="reviewEditor" hidden>
+    <h2 id="reviewTitle">Complete word</h2>
+    <label class="field-label">Japanese (kanji, if used)<input id="reviewKanji" placeholder="漢字"></label>
+    <label class="field-label">Hiragana / katakana<input id="reviewKana" placeholder="かな"></label>
+    <label class="field-label">Rōmaji<input id="reviewRomaji" placeholder="romaji"></label>
+    <button id="makeRomaji" type="button">Generate rōmaji from kana</button>
+    <label class="field-label">English translation<input id="reviewEnglish" placeholder="Translation"></label>
+    <label class="field-label">Word class<select id="reviewPos"></select></label>
+    <div class="action-row"><button id="saveReview" class="primary">Save to vocabulary</button><button id="cancelReview">Cancel</button></div>
+   </div>
+  </div>
+  <div id="sentencesPanel" hidden>
+   <div class="surface">
+    <h2 id="sentenceFormTitle">Add a sentence</h2>
+    <label class="field-label">Japanese<textarea id="sentenceJa" rows="3" placeholder="日本語の文"></textarea></label>
+    <label class="field-label">English translation (optional)<textarea id="sentenceEn" rows="3" placeholder="English translation"></textarea></label>
+    <div class="action-row"><button id="saveSentence" class="primary">Add sentence</button><button id="cancelSentence" hidden>Cancel edit</button></div>
+    <details class="bulk-import"><summary>Import several sentences</summary>
+     <p class="muted small">One Japanese sentence per line. Optionally add a tab followed by its English translation. Existing Japanese sentences keep their first input order.</p>
+     <textarea id="sentenceBatch" rows="6" aria-label="Sentence batch" placeholder="Japanese sentence [tab] English translation"></textarea>
+     <button id="addSentenceBatch" type="button">Import sentences</button>
+    </details>
+   </div>
+   <div class="surface">
+    <h2>Saved sentences</h2>
+    <p class="small muted" id="sentenceSummary"></p>
+    <label class="field-label">Search<input id="sentenceSearch" type="search" placeholder="Japanese or English"></label>
+    <label class="field-label">Show<select id="sentenceFilter"><option value="">All sentences</option><option value="ready">Translated</option><option value="draft">Needs translation</option></select></label>
+    <div id="sentenceRows" class="study-list"></div>
+    <div class="pagination"><button id="sentencePrev">Previous</button><span id="sentencePageInfo"></span><button id="sentenceNext">Next</button></div>
+   </div>
+  </div>
  </section>
  <footer><span id="offlineState">Saved on this device</span><button type="button" class="plain" id="install" hidden>Install app</button><span id="installHint" class="muted">Install via your browser menu</span></footer>
 </main>

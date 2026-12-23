@@ -1,4 +1,4 @@
-# Nihongo — offline Japanese vocabulary practice
+# Nihongo — offline Japanese vocabulary and sentence practice
 
 A static, installable PWA with no server, account, analytics, CDN or runtime dependencies. The first launch requires the web files; thereafter a service worker caches the application and its vocabulary. Learning results live in the browser's IndexedDB database on that device.
 
@@ -27,7 +27,21 @@ Commit the extracted files to a GitHub repository and enable Pages under Setting
 - End quiz stops early. A displayed but unanswered card counts as asked, not correct, as requested.
 - Direction, script options and length are fixed for the duration of a session. The settings for the next session are remembered.
 - The Vocabulary tab includes searchable/sortable columns, filters and pagination. Results are aggregated per individual meaning/class card across both directions (not per direction).
-- Export DB downloads a JSON containing vocabulary and counters. Import DB validates the backup and asks before replacing the complete DB. It is not an append/migration operation. Back up regularly, especially before uninstalling or switching browsers/devices; devices do not sync automatically.
+- Export DB downloads a version 2 JSON containing vocabulary, encounter order, review queue, sentences, sequence counters and quiz results. Version 1 backups are still accepted. Import DB validates the backup and asks before replacing the complete DB. It is not an append/migration operation. Back up regularly, especially before uninstalling or switching browsers/devices; devices do not sync automatically.
+
+## Textbook study (v4)
+
+**Before updating**, export a backup. The app upgrades its existing IndexedDB database in place and retains word IDs and counts. No server, new build dependency or online translation API is needed.
+
+- Textbook → Import words: choose English or Japanese, paste a passage, split, then review/edit the tokens (one word per line) before saving. Japanese uses the browser’s `Intl.Segmenter`, not a morphological dictionary or a lemmatiser; conjugated forms and ambiguous segmentation may need manual correction. Exact written forms, kana and English glosses/aliases are matched to existing cards. Where multiple meanings/classes match, all receive the same first-encounter number if they were previously unnumbered. Existing numbers are never overwritten. Input order is one increasing sequence across all passages; repeats do not consume a number.
+- Unknown tokens enter a persistent review queue with their original input order. Complete their reading, translation and class before using them in practice. Rōmaji generation is editable; reviewed tokens are remembered even if their supplied dictionary form differs. No corpus rank is invented for new cards.
+- Vocabulary displays input order in place of original list rank. Use the From textbook filter or sort by input order. The original rank remains hidden and is still used for the existing adaptive selection algorithm.
+- Choose Vocabulary → Textbook input order for first encounters before previously asked cards; among equally asked cards, weaker accuracy and then earlier input order determine priority.
+- Textbook → Sentences accepts individual Japanese sentences with optional English translations, or a batch with one Japanese sentence per line and an optional tab-separated English translation. Add translations later using Edit. Sentences have their own independent input order and results; repeated Japanese sentences preserve order. A supplied translation fills a blank one, but does not overwrite one already stored.
+- In Practice choose Sentences, direction and either Word by word or Whole sentence. Untranslated sentences are excluded. Whole-sentence practice needs at least three distinct translated answer texts. Sentence practice prioritises unasked sentences in input order, then least asked, lower accuracy and earlier order. Each sentence is presented at most once per session. In word-by-word practice you assemble the saved translation, choosing among three tokens; the correct prefix is revealed after each choice. Only an entirely correct sequence counts as a correct sentence. Punctuation is not tested. Sentence statistics are independent of vocabulary statistics.
+- Sentences use their saved script, rather than the individual word script toggles. The quiz tests the specific saved translation, and cannot judge arbitrary equally valid alternatives.
+- Listen buttons read questions and individual choices, without selecting an answer. Automatically speak Japanese is optional: it reads Japanese prompts or the correct Japanese choice after answering. The quiz waits for spoken feedback to finish if enabled. Speech uses the browser's speech synthesis (prefer a local voice), and requires an installed Japanese voice for reliable offline playback; you may need to download one in Android text-to-speech settings. Device/browser support varies.
+- Backups include the full textbook data, including unfinished review items and sequence counters, and are still replacement rather than merge operations. Avoid changing the database in multiple tabs simultaneously.
 
 ## Weighted question selection
 

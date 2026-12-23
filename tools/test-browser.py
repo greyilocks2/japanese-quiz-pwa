@@ -13,9 +13,9 @@ with tempfile.TemporaryDirectory(prefix='nihongo-test-') as temp, sync_playwrigh
  page.screenshot(path=str(Path(temp)/'welcome.png'))
  page.locator('#count').fill('3')
  page.locator('#start').click()
- page.locator('#answers button').first.wait_for()
+ page.locator('#answers .answer').first.wait_for()
  page.screenshot(path=str(Path(temp)/'question.png'))
- print('question:',page.locator('#word').inner_text(),'answers:',page.locator('#answers button').all_inner_texts())
+ print('question:',page.locator('#word').inner_text(),'answers:',page.locator('#answers .answer').all_inner_texts())
  # Answer one; then assert stored total includes first answered and second presented.
  target=page.evaluate("""async () => {const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('nihongo-quiz-v1');r.onsuccess=()=>resolve(r.result);r.onerror=reject});const cards=await new Promise((resolve,reject)=>{const r=db.transaction('cards').objectStore('cards').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=reject});db.close();return cards.find(c=>c.asked===1).id;}""")
  page.locator('[data-card="'+target+'"]').click()
@@ -44,14 +44,14 @@ with tempfile.TemporaryDirectory(prefix='nihongo-test-') as temp, sync_playwrigh
  assert page.locator('#knownCount').inner_text() != '0'
  page.locator('input[value="ja-en"]').check()
  page.locator('#kana').uncheck();page.locator('#romaji').uncheck()
- page.locator('#count').fill('1');page.locator('#start').click();page.locator('#answers button').first.wait_for()
+ page.locator('#count').fill('1');page.locator('#start').click();page.locator('#answers .answer').first.wait_for()
  print('Japanese only:',page.locator('#word').inner_text())
- page.locator('#answers button').first.click();page.locator('#result').wait_for()
+ page.locator('#answers .answer').first.click();page.locator('#result').wait_for()
  # Wait for SW to install and verify offline reload.
  page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=20000)
  ctx.set_offline(True);page.reload(wait_until='load')
  page.locator('#welcome').wait_for()
- page.locator('#start').click();page.locator('#answers button').first.wait_for()
+ page.locator('#start').click();page.locator('#answers .answer').first.wait_for()
  print('Offline question:',page.locator('#word').inner_text())
  assert not errors,errors
  print('PASS: mobile UI, 400 ms transition, persistence, backup export/import, direction/script settings, offline reload.')
